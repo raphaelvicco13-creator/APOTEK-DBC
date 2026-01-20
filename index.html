@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Apotek DBC - Animasi Ombak</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Inter',sans-serif;margin:0;padding:0;}
+body{background:#f4f6f8;color:#111827;line-height:1.6;}
+header{background:#10b981;padding:1rem 2rem;color:white;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);position:sticky;top:0;z-index:100;}
+header .logo{font-size:1.75rem;font-weight:700;}
+header .actions a{color:white;margin-left:1rem;text-decoration:none;font-weight:600;transition:0.3s;}
+header .actions a:hover{color:#a5f3d1;}
+.hero{position:relative;text-align:center;padding:6rem 1rem 4rem;overflow:hidden;color:white;}
+.hero h1{position:relative;z-index:2;}
+.hero p{position:relative;z-index:2;opacity:0.9;font-size:1.2rem;}
+.wave{position:absolute;bottom:0;width:200%;height:100px;background:rgba(255,255,255,0.3);border-radius:43%;animation:waveMove 6s linear infinite;z-index:1;}
+.wave:nth-child(2){bottom:10px;opacity:0.5;animation-duration:8s;}
+@keyframes waveMove{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.container{max-width:1200px;margin:auto;padding:0 1rem;}
+.services{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;justify-content:center;}
+.service{background:#10b981;color:white;padding:1rem 1.5rem;border-radius:15px;flex:1 1 160px;text-align:center;font-weight:600;transition:0.3s;position:relative;cursor:default;animation:fadeInUp 0.6s ease forwards;}
+.service:hover{background:#059669;transform:translateY(-5px) scale(1.05);box-shadow:0 8px 25px rgba(16,185,129,0.4);}
+.service .tooltip{position:absolute;bottom:-35px;left:50%;transform:translateX(-50%);background:white;color:#111827;padding:0.25rem 0.5rem;border-radius:5px;font-size:0.8rem;box-shadow:0 2px 8px rgba(0,0,0,0.15);opacity:0;pointer-events:none;transition:0.3s;}
+.service:hover .tooltip{opacity:1;}
+@keyframes fadeInUp{0%{opacity:0;transform:translateY(20px);}100%{opacity:1;transform:translateY(0);}}
+.search-box{max-width:500px;margin:0 auto 2rem;position:relative;}
+.search-box input{width:100%;padding:0.75rem 1rem;border-radius:50px;border:2px solid #10b981;font-size:1rem;outline:none;transition:0.3s;}
+.search-box input:focus{border-color:#059669;box-shadow:0 0 10px rgba(16,185,129,0.4);}
+.suggestions{position:absolute;top:100%;left:0;width:100%;background:white;border-radius:0 0 12px 12px;box-shadow:0 4px 12px rgba(0,0,0,0.1);max-height:200px;overflow-y:auto;z-index:10;}
+.suggestions div{padding:0.5rem 1rem;cursor:pointer;transition:0.2s;animation:fadeIn 0.3s;}
+.suggestions div:hover{background:#10b981;color:white;border-radius:12px;}
+@keyframes fadeIn{0%{opacity:0;transform:translateY(10px);}100%{opacity:1;transform:translateY(0);}}
+.filters{display:flex;justify-content:center;gap:1rem;margin-bottom:1.5rem;}
+.filters select{padding:0.5rem 1rem;border-radius:50px;border:2px solid #10b981;outline:none;transition:0.3s;}
+.filters select:focus{border-color:#059669;box-shadow:0 0 8px rgba(16,185,129,0.4);}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-bottom:3rem;}
+.card{background:white;padding:1.25rem;border-radius:25px;box-shadow:0 10px 25px rgba(16,185,129,0.2);opacity:0;transform:translateY(30px) scale(0.95);transition:0.5s all;}
+.card.show{opacity:1;transform:translateY(0) scale(1);}
+.card h3{color:#10b981;margin-bottom:0.5rem;font-size:1.2rem;}
+.card p{margin:0.25rem 0;color:#374151;font-size:0.95rem;}
+.card a{display:inline-block;margin-top:0.5rem;background:#10b981;color:white;padding:0.5rem 1rem;border-radius:15px;text-decoration:none;transition:0.3s;}
+.card a:hover{background:#059669;transform:translateY(-3px) scale(1.05);box-shadow:0 5px 15px rgba(16,185,129,0.4);}
+footer{background:#111827;color:#9ca3af;padding:2rem 1rem;text-align:center;}
+footer h4{color:white;margin-bottom:0.5rem;}
+footer a{color:#10b981;text-decoration:none;}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Apotek DBC</div>
+<div class="actions">
+<a href="https://wa.me/6281231153507" target="_blank">WA: +62 812-3115-3507</a>
+<a href="https://www.google.com/maps/search/apotek+dbc" target="_blank">Lihat Map</a>
+</div>
+</header>
+
+<section class="hero">
+<h1>Apotek DBC</h1>
+<p>Cari obat terlebih dahulu, semua informasi muncul setelah pencarian</p>
+<div class="wave"></div>
+<div class="wave"></div>
+</section>
+
+<div class="container">
+
+<h2 style="text-align:center;margin-bottom:1rem;">Layanan Apotek DBC</h2>
+<div class="services">
+<div class="service">Resep Obat<div class="tooltip">Menebus resep dokter</div></div>
+<div class="service">Konsultasi Farmasi<div class="tooltip">Tanya apoteker langsung</div></div>
+<div class="service">Cek Stok Obat<div class="tooltip">Informasi obat tersedia</div></div>
+<div class="service">Suplemen & Vitamin<div class="tooltip">Vitamin & suplemen kesehatan</div></div>
+<div class="service">Obat Umum<div class="tooltip">Obat over-the-counter</div></div>
+<div class="service">Layanan Delivery<div class="tooltip">Pesanan bisa diantar</div></div>
+</div>
+
+<div class="search-box">
+<input type="text" id="search" placeholder="Cari nama atau jenis obat...">
+<div class="suggestions" id="suggestions" style="display:none;"></div>
+</div>
+
+<div class="filters">
+<select id="filterJenis">
+<option value="">Semua Jenis</option>
+<option value="Tablet">Tablet</option>
+<option value="Kapsul">Kapsul</option>
+<option value="Sirup">Sirup</option>
+<option value="Salep">Salep</option>
+<option value="Inhaler">Inhaler</option>
+<option value="Drops">Drops</option>
+</select>
+</div>
+
+<div class="grid" id="grid"></div>
+</div>
+
+<footer>
+<h4>Apotek DBC</h4>
+<p>Informasi obat hanya untuk referensi. Konsultasikan ke apoteker sebelum penggunaan.</p>
+<p>Kontak: <a href="https://wa.me/6281231153507" target="_blank">WhatsApp</a> | <a href="https://www.google.com/maps/search/apotek+dbc" target="_blank">Google Maps</a></p>
+</footer>
+
+<script>
+const medicines=[
+{nama:"Paracetamol",jenis:"Tablet",gram:"500mg",kegunaan:"Obat demam & nyeri"},
+{nama:"Amoxicillin",jenis:"Kapsul",gram:"250mg",kegunaan:"Antibiotik"},
+{nama:"Vitamin C",jenis:"Tablet",gram:"1000mg",kegunaan:"Suplemen"},
+{nama:"Ibuprofen",jenis:"Tablet",gram:"200mg",kegunaan:"Obat nyeri & inflamasi"},
+{nama:"Cetirizine",jenis:"Tablet",gram:"10mg",kegunaan:"Obat alergi"},
+{nama:"Dextromethorphan",jenis:"Sirup",gram:"5ml",kegunaan:"Obat batuk"},
+{nama:"Loperamide",jenis:"Kapsul",gram:"2mg",kegunaan:"Obat diare"},
+{nama:"Ranitidine",jenis:"Tablet",gram:"150mg",kegunaan:"Obat maag"},
+{nama:"Metformin",jenis:"Tablet",gram:"500mg",kegunaan:"Obat diabetes"},
+{nama:"Aspirin",jenis:"Tablet",gram:"100mg",kegunaan:"Anti-inflamasi & nyeri"},
+{nama:"Salbutamol",jenis:"Inhaler",gram:"100mcg",kegunaan:"Obat asma"},
+{nama:"Hydrocortisone",jenis:"Salep",gram:"1%",kegunaan:"Obat kulit inflamasi"},
+{nama:"Cetylpyridinium",jenis:"Drops",gram:"0.05%",kegunaan:"Obat mulut & tenggorokan"},
+{nama:"Fexofenadine",jenis:"Tablet",gram:"120mg",kegunaan:"Obat alergi"},
+{nama:"Clarithromycin",jenis:"Kapsul",gram:"500mg",kegunaan:"Antibiotik"},
+{nama:"Omeprazole",jenis:"Capsule",gram:"20mg",kegunaan:"Obat maag"},
+{nama:"Lorazepam",jenis:"Tablet",gram:"1mg",kegunaan:"Obat kecemasan"},
+{nama:"Salicylic Acid",jenis:"Salep",gram:"2%",kegunaan:"Obat jerawat"},
+{nama:"Diphenhydramine",jenis:"Tablet",gram:"25mg",kegunaan:"Obat alergi"},
+{nama:"Benzonatate",jenis:"Capsule",gram:"100mg",kegunaan:"Obat batuk"},
+{nama:"Niacin",jenis:"Tablet",gram:"500mg",kegunaan:"Suplemen vitamin B3"},
+];
+
+const grid=document.getElementById('grid');
+const searchInput=document.getElementById('search');
+const suggestions=document.getElementById('suggestions');
+const filterJenis=document.getElementById('filterJenis');
+
+function renderCards(list){
+grid.innerHTML="";
+list.forEach((m,i)=>{
+const card=document.createElement('div');
+card.className='card';
+card.innerHTML=`<h3>${m.nama}</h3>
+<p><strong>Jenis:</strong> ${m.jenis}</p>
+<p><strong>Gram:</strong> ${m.gram}</p>
+<p><strong>Kegunaan:</strong> ${m.kegunaan}</p>
+<a href="https://wa.me/6281231153507?text=Halo%20saya%20ingin%20pesan%20${encodeURIComponent(m.nama)}" target="_blank">Pesan WA</a>
+<a href="https://www.google.com/maps/search/apotek+dbc" target="_blank" style="margin-left:5px;">Lihat Map</a>`;
+grid.appendChild(card);
+setTimeout(()=>{card.classList.add('show');},i*100);
+});
+}
+
+function filterAndSearch(){
+const val=searchInput.value.toLowerCase();
+const jenisVal=filterJenis.value;
+let filtered=medicines.filter(m=>{
+return (m.nama.toLowerCase().includes(val)||m.jenis.toLowerCase().includes(val))
+&&(jenisVal===""||m.jenis===jenisVal);
+});
+renderCards(filtered);
+}
+
+// Autocomplete
+searchInput.addEventListener('input',()=>{
+const val=searchInput.value.toLowerCase();
+if(!val){suggestions.style.display='none'; grid.innerHTML=""; return;}
+const filtered=medicines.filter(m=>m.nama.toLowerCase().includes(val)||m.jenis.toLowerCase().includes(val));
+suggestions.innerHTML="";
+filtered.forEach(m=>{
+const div=document.createElement('div');
+div.innerHTML=m.nama.replace(new RegExp(val,'gi'),match=>`<strong style="color:#10b981;">${match}</strong>`);
+div.addEventListener('click',()=>{searchInput.value=m.nama; suggestions.style.display='none'; filterAndSearch();});
+suggestions.appendChild(div);
+});
+suggestions.style.display=filtered.length>0?'block':'none';
+filterAndSearch();
+});
+
+filterJenis.addEventListener('change',filterAndSearch);
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
